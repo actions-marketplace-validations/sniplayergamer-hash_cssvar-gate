@@ -1,0 +1,22 @@
+:root {
+  --brand-primary: #2563eb;
+  --surface-bg: #ffffff;
+  --text-main: #0f172a;
+  --unused-legacy-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --cycle-a: var(--cycle-b);
+  --cycle-b: var(--cycle-a);
+}
+
+.dark {
+  --surface-bg: #0f172a;
+  --text-main: #f8fafc;
+  --dark-only-border: #334155;
+}
+
+.btn {
+  background: var(--brand-primry);
+  color: var(--text-main);
+  border: 1px solid var(--dark-only-border);
+  box-shadow: var(--cycle-a);
+  outline: var(--missing-ring, 2px solid blue);
+}

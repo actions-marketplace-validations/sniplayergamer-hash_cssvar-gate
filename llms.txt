@@ -1,0 +1,31 @@
+# cssvar-gate
+
+> Zero-dependency Node.js 18+ ESM static analyzer, cyclic IACVT detector, theme-parity drift checker, and SARIF 2.1.0 CI gate for CSS Custom Properties (`--*` / `var()`).
+
+## Quick Run
+
+- Run from GitHub (no npm publish required): `npx github:sniplayergamer-hash/cssvar-gate ./src`
+- Local CLI: `node bin/cssvar-gate.mjs examples/demo.css`
+- Tests: `npm test` (37 unit, E2E, edge-case, and security tests using `node --test`)
+
+## Core Files
+
+- [bin/cssvar-gate.mjs](bin/cssvar-gate.mjs): CLI entrypoint (`--format text|json|sarif|github|md`, `--fail-on`, `--ignore-rule`, `--ignore-prefix`, `--known-var`, `--no-unused`, `--no-themes`, `-o`, stdin `-`)
+- [src/index.mjs](src/index.mjs): Public ESM API (`scanProject`, `analyzeSources`, `formatResult`, `shouldFail`, `RULES`)
+- [src/parser.mjs](src/parser.mjs): Linear-time O(n) parser for CSS/SCSS/LESS (`@property`, `@theme`, CSS nesting), HTML/Vue/Svelte/Astro (`<style>`, `<script>`, inline `style`, Vue `:style`/`v-bind:style`), and JS/TS/JSX/TSX (`var()`, `getPropertyValue`, `setProperty`, JSX style objects)
+- [src/analyzer.mjs](src/analyzer.mjs): Cross-file graph engine (`CV001`–`CV008`, iterative DFS cycle detection, Levenshtein typo hints, theme-parity drift, inline suppression directives)
+- [src/scanner.mjs](src/scanner.mjs): Symlink-cycle-safe recursive directory walker skipping `node_modules`/`.git`/`dist`/`build`
+- [src/formatters.mjs](src/formatters.mjs): `text`, `json`, `sarif` (2.1.0), escaped `github` annotations, and ANSI-safe `md` formatters
+- [action.yml](action.yml): Composite GitHub Action with `env:`-bound inputs and `sliders`/`blue` branding
+- [examples/demo.css](examples/demo.css): Sample stylesheet demonstrating `CV001`, `CV002`, `CV003`, `CV004`, and `CV006`
+
+## Rules
+
+- `CV001` (error): Undefined `var(--name)` without fallback (+ Levenshtein suggestion)
+- `CV002` (warning): Undefined `var(--name, fallback)` with fallback (+ Levenshtein suggestion)
+- `CV003` (error): Cyclic custom property dependency (IACVT)
+- `CV004` (warning): Unused custom property
+- `CV005` (error): Invalid `var()` syntax (empty fallback `var(--a,)` is valid per MDN and allowed)
+- `CV006` (warning): Theme-parity drift across `:root`, `.dark`, `[data-theme]`, and `@media (prefers-color-scheme: dark)`
+- `CV007` (warning): Duplicate custom property in the same declaration block
+- `CV008` (warning): File size or block nesting depth limit exceeded

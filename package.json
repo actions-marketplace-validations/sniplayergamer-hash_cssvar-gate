@@ -1,0 +1,33 @@
+{
+  "name": "cssvar-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency static CSS Custom Properties (--* / var()) graph analyzer, cyclic IACVT detector, theme-parity checker, and SARIF 2.1.0 CI gate.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "cssvar-gate": "./bin/cssvar-gate.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "css",
+    "css-variables",
+    "custom-properties",
+    "linter",
+    "static-analysis",
+    "design-tokens",
+    "sarif",
+    "ci",
+    "devtools",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}
